@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { analyzePrompt, comparePrompts, reorderPrompt, buildReport, SAMPLE_A, SAMPLE_B } from './src/core.js';
+const [fileA, fileB] = process.argv.slice(2);
+const a = fileA ? readFileSync(fileA, 'utf8') : SAMPLE_A;
+const b = fileB ? readFileSync(fileB, 'utf8') : (fileA ? null : SAMPLE_B);
+const r = analyzePrompt(a);
+console.log(buildReport(r, b ? comparePrompts(a, b) : null));
+const { fixed, moved } = reorderPrompt(a);
+if (moved) console.log(`\n--- Fixed ordering (${moved} volatile line(s) moved to the end) ---\n\n${fixed}`);
+process.exit(r.grade === 'D' || r.grade === 'F' ? 1 : 0);

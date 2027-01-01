@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide — PrefixTax by Xyvara Labs</title><meta name="description" content="PrefixTax guide: how prompt caching works, how to read your grade, CLI usage for CI, and honest limits of the estimates.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="scanner.html">Scanner</a><a class="" href="checks.html">Checks</a><a class="" href="fixes.html">Fix Guide</a><a class="" href="pricing.html">Pricing</a><a class="on" href="guide.html">Guide</a></nav></div></header>
+<main>
+<section class="page"><p class="eyebrow">GUIDE</p><h1>How PrefixTax works</h1>
+<div class="grid2">
+<div class="card"><h3>How caching works</h3><p class="mut">Providers store the computed state for a repeated prompt prefix. If request two starts with the exact same bytes as request one, that part bills at the cache-read rate. One different character ends the match for everything after it.</p></div>
+<div class="card"><h3>Reading your grade</h3><p class="mut">A = 90%+ of the prompt can cache. F = the break is near the top and almost everything pays full price. The grade is the cacheable share, minus duplicate-block waste.</p></div>
+<div class="card"><h3>CLI / CI</h3><p class="mut"><code>node run.js prompt.txt</code> prints the report and exits 1 on grade D/F — drop it in CI so a timestamp never sneaks back to line 1. Pass two files to diff two requests.</p></div>
+<div class="card"><h3>Honest limits</h3><p class="mut">Token counts are estimates (~4 chars/token), not a provider tokenizer. Rules catch common volatile values; the two-request diff catches everything else. Your provider bill is the final proof.</p></div>
+</div>
+<div class="card"><h2>Privacy</h2><p class="mut">The scanner runs entirely in your browser. No upload, no API key, no analytics on your prompt. The CLI reads local files only.</p>
+<a class="btn primary" href="scanner.html">Audit my prompt →</a></div></section></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<p class="mut">Free prompt-cache auditor by Xyvara Labs. Private — your prompt never leaves your browser. No API key, ever.</p>
+<div class="footbtns"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="checks.html">Checks</a><a href="fixes.html">Fix Guide</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/prefix-tax" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2027 Xyvara Labs · MIT License · Cache prices checked 1 Jan 2027, sources in the GitHub README</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — PrefixTax by Xyvara Labs</title><meta name="description" content="Prompt cache read prices vs full input price, and what a broken prefix costs at real request volumes. PrefixTax itself is free.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="scanner.html">Scanner</a><a class="" href="checks.html">Checks</a><a class="" href="fixes.html">Fix Guide</a><a class="on" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<section class="page"><p class="eyebrow">PRICING</p><h1>The tax, in numbers</h1>
+<p class="lead">PrefixTax is free and open source. This page is about the bill you already pay.</p>
+<table><tr><th>Input tokens after the break</th><th>Requests/day</th><th>At $3/1M, full price</th><th>Same tokens cache-read at 10%</th><th>You overpay</th></tr>
+<tr><td>1,000</td><td>1,000</td><td>$3.00/day</td><td>$0.30/day</td><td><b class="bad">$81/month</b></td></tr>
+<tr><td>5,000</td><td>10,000</td><td>$150/day</td><td>$15/day</td><td><b class="bad">$4,050/month</b></td></tr>
+<tr><td>20,000</td><td>10,000</td><td>$600/day</td><td>$60/day</td><td><b class="bad">$16,200/month</b></td></tr>
+</table>
+<p class="mut">Arithmetic: tokens × requests × price, cache read at 10% of base (the common rate checked 1 Jan 2027; newest tiers read at 5% or less, which makes the overpay larger). Cache-write premiums are one-off per prefix, not per request.</p>
+<div class="card glow"><h2>Your number</h2><p class="mut">Paste your real prompt and request volume into the scanner — it does this maths on your exact break point.</p>
+<a class="btn primary" href="scanner.html">Calculate my saving →</a></div></section></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<p class="mut">Free prompt-cache auditor by Xyvara Labs. Private — your prompt never leaves your browser. No API key, ever.</p>
+<div class="footbtns"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="checks.html">Checks</a><a href="fixes.html">Fix Guide</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/prefix-tax" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2027 Xyvara Labs · MIT License · Cache prices checked 1 Jan 2027, sources in the GitHub README</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>

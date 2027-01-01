@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — PrefixTax by Xyvara Labs</title><meta name="description" content="Free tool that finds what breaks your LLM prompt cache: timestamps, session ids and placeholders that make you pay full price on every request. No API key, 100% in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="on" href="index.html">Home</a><a class="" href="scanner.html">Scanner</a><a class="" href="checks.html">Checks</a><a class="" href="fixes.html">Fix Guide</a><a class="" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">FREE · PRIVATE · NO API KEY · NO UPLOAD</p>
+<h1>One timestamp. <em>Full price, every request.</em></h1>
+<p class="lead">Prompt caching gives 90–95% off repeated input — but only for the identical prefix. Put today's date or a session id at the top of your system prompt and everything after it pays full price, forever. PrefixTax finds the exact break point and reorders your prompt for you.</p>
+<p class="cta"><a class="btn primary big-btn" href="scanner.html">Audit my prompt →</a><a class="btn big-btn" href="checks.html">What it catches</a></p>
+<div class="stats"><div><b>90–95%</b><span>cache-read discount you lose after the break (checked 1 Jan 2027)</span></div><div><b>0</b><span>API keys asked — your prompt never uploads</span></div><div><b>15/15</b><span>tests passing, MIT open source</span></div></div></div>
+<div class="card glow"><p class="mut">Worked example · 5,000-token system prompt · 10,000 requests/day · $3/1M input</p>
+<div class="big">$150<span>/day now</span></div>
+<p><b class="bad">Found:</b> “Today is … Current time: … Session id: …” on line 1. Cacheable prefix: ~0%. The other ~5,000 tokens pay full price on all 10,000 requests.</p>
+<p class="mut">Move those values to the end and the same prompt costs roughly $15–20/day in input. Same model, same answers — ordering is the whole fix.</p>
+<a class="btn primary" href="scanner.html">Try the sample →</a></div></section>
+<section class="grid">
+<a class="card tile" href="scanner.html"><div class="ico">🔍</div><h3>Scanner</h3><p class="mut">Grade A–F, break point, monthly saving, fixed prompt export, Markdown report.</p><span class="go">Open scanner →</span></a>
+<a class="card tile" href="checks.html"><div class="ico">⚠️</div><h3>Checks</h3><p class="mut">Timestamps, ids, placeholders, hashes, duplicates — every rule explained.</p><span class="go">See checks →</span></a>
+<a class="card tile" href="fixes.html"><div class="ico">🛠️</div><h3>Fix Guide</h3><p class="mut">Stable-first ordering for Anthropic, OpenAI and Gemini, step by step.</p><span class="go">Fix it →</span></a>
+<a class="card tile" href="pricing.html"><div class="ico">💰</div><h3>Pricing</h3><p class="mut">What cache reads really cost per provider vs paying full price.</p><span class="go">Compare →</span></a>
+</section></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<p class="mut">Free prompt-cache auditor by Xyvara Labs. Private — your prompt never leaves your browser. No API key, ever.</p>
+<div class="footbtns"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="checks.html">Checks</a><a href="fixes.html">Fix Guide</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/prefix-tax" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2027 Xyvara Labs · MIT License · Cache prices checked 1 Jan 2027, sources in the GitHub README</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>

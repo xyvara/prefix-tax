@@ -1,0 +1,1 @@
+{"name":"prefix-tax","version":"1.0.0","description":"Find what breaks your LLM prompt cache: volatile timestamps, ids and placeholders that make you pay full price. Free, private, 100% in your browser.","license":"MIT","type":"module","scripts":{"demo":"node run.js","test":"node --test tests/*.test.js"}}

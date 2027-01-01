@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix Guide — PrefixTax by Xyvara Labs</title><meta name="description" content="How to reorder a system prompt so prompt caching actually hits: stable instructions first, per-request values last, for Anthropic, OpenAI and Gemini.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="scanner.html">Scanner</a><a class="" href="checks.html">Checks</a><a class="on" href="fixes.html">Fix Guide</a><a class="" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<section class="page"><p class="eyebrow">FIX GUIDE</p><h1>Stable first. Volatile last.</h1>
+<p class="lead">The fix is ordering, not rewriting. Your model reads the same words; your bill reads a cache hit.</p>
+<div class="grid2">
+<div class="card"><h3>1 · Move per-request values to the end</h3><p class="mut">Dates, times, session ids, user names, account data — collect them in one “Per-request context” block at the very end. PrefixTax's scanner exports this reordering for you.</p></div>
+<div class="card"><h3>2 · Keep the stable block byte-identical</h3><p class="mut">No rewording between deploys without need, no random ordering of tools or examples, no “version 1.2.3” stamps inside the cached block.</p></div>
+<div class="card"><h3>3 · Put tool definitions before user data</h3><p class="mut">Tool schemas are large and stable — they are the best cache material you own. User input belongs after them, never before.</p></div>
+<div class="card"><h3>4 · Verify with two real requests</h3><p class="mut">Log the exact prompt twice, paste both into the scanner diff, and confirm the shared prefix is now ~100% of the stable block.</p></div>
+</div>
+<div class="card"><h2>Provider notes (checked 1 Jan 2027)</h2>
+<table><tr><th>Provider</th><th>Cache read</th><th>Watch out</th></tr>
+<tr><td>Anthropic</td><td>~5–10% of base input</td><td>Cache writes cost extra (1.25× for 5-minute, 2× for 1-hour TTL) — reuse must actually happen.</td></tr>
+<tr><td>OpenAI</td><td>~5–10% of base input</td><td>Automatic on long prompts; newer families charge for cache writes too.</td></tr>
+<tr><td>Google Gemini</td><td>~5–10% of base input</td><td>Implicit caching is automatic; explicit caches can carry storage fees.</td></tr></table>
+<p class="mut">Exact rates move often — the README lists sources and the date checked. The ordering rule does not move.</p></div></section></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<p class="mut">Free prompt-cache auditor by Xyvara Labs. Private — your prompt never leaves your browser. No API key, ever.</p>
+<div class="footbtns"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="checks.html">Checks</a><a href="fixes.html">Fix Guide</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/prefix-tax" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2027 Xyvara Labs · MIT License · Cache prices checked 1 Jan 2027, sources in the GitHub README</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>

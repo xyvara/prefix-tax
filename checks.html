@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checks — PrefixTax by Xyvara Labs</title><meta name="description" content="Every PrefixTax check explained: timestamps, session ids, placeholders, hashes, duplicate blocks and minimum cacheable prefix.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="scanner.html">Scanner</a><a class="on" href="checks.html">Checks</a><a class="" href="fixes.html">Fix Guide</a><a class="" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<section class="page"><p class="eyebrow">CHECKS</p><h1>What breaks a prefix cache</h1>
+<p class="lead">A prompt cache matches from character zero. The first value that changes between requests ends the match — and everything after it is billed at full input price, even if it never changes.</p>
+<table><tr><th>Check</th><th>Examples</th><th>Why it hurts</th></tr>
+<tr><td><b>Timestamp / date / time</b></td><td><code>2027-01-01</code>, <code>11:50:35 IST</code>, “Today is…”</td><td>Changes every request or every day. The classic line-1 cache killer.</td></tr>
+<tr><td><b>Session / request / user id</b></td><td><code>session_id: …</code>, UUIDs</td><td>Unique per request by design — nothing after it can ever match.</td></tr>
+<tr><td><b>Template placeholders</b></td><td><code>{{user_name}}</code>, <code>${plan}</code></td><td>Filled per user. Fine at the end, expensive at the top.</td></tr>
+<tr><td><b>Hash / git SHA / epoch</b></td><td><code>a1b2c3…</code>, <code>1796070145</code></td><td>Build stamps and nonces change silently between deploys.</td></tr>
+<tr><td><b>Duplicate blocks</b></td><td>Same policy paragraph twice</td><td>You pay for the same tokens twice in every single request.</td></tr>
+<tr><td><b>Below minimum prefix</b></td><td>Under ~512 tokens</td><td>Some providers only start caching above a minimum prefix size.</td></tr>
+</table>
+<div class="card"><h2>The two-request diff</h2><p class="mut">Rules can miss things. The diff cannot: paste the same prompt from two real requests and PrefixTax shows the first differing character. That is your true cacheable prefix — no guessing, no provider dashboard needed.</p>
+<a class="btn primary" href="scanner.html">Run the diff →</a></div></section></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<p class="mut">Free prompt-cache auditor by Xyvara Labs. Private — your prompt never leaves your browser. No API key, ever.</p>
+<div class="footbtns"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="checks.html">Checks</a><a href="fixes.html">Fix Guide</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/prefix-tax" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2027 Xyvara Labs · MIT License · Cache prices checked 1 Jan 2027, sources in the GitHub README</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>

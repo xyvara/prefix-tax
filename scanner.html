@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanner — PrefixTax by Xyvara Labs</title><meta name="description" content="Paste your system prompt and see exactly where your prompt cache breaks, what it costs per month, and get a reordered fixed version. Free and private.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="on" href="scanner.html">Scanner</a><a class="" href="checks.html">Checks</a><a class="" href="fixes.html">Fix Guide</a><a class="" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<section class="page"><p class="eyebrow">SCANNER</p><h1>Where does your cache break?</h1>
+<p class="lead">Paste your system prompt / agent instructions. Optionally paste a second request's prompt — PrefixTax diffs them and shows the first character where they diverge. Everything runs on this page.</p>
+<label class="mut" for="a"><b>Prompt A</b> (required)</label>
+<textarea id="a" placeholder="Paste your system prompt here…"></textarea>
+<label class="mut" for="b"><b>Prompt B</b> (optional — the same prompt from another request)</label>
+<textarea id="b" placeholder="Optional: paste the next request's version to diff the prefix…"></textarea>
+<div class="row">
+<label class="mut">Requests/day <input id="req" type="number" value="1000" min="1"></label>
+<label class="mut">Input price $/1M tokens <input id="price" type="number" value="3" min="0" step="0.1"></label>
+<label class="mut">Cache read = <select id="ratio"><option value="0.1">10% of base (90% off)</option><option value="0.05">5% of base (95% off)</option><option value="0.025">2.5% of base (97.5% off)</option></select></label>
+</div>
+<p class="cta"><button class="btn primary big-btn" id="scan">Audit prompt →</button>
+<button class="btn big-btn" id="sample">Load broken sample</button>
+<button class="btn big-btn" id="clean">Load clean sample</button></p>
+<div id="out"></div>
+<div id="fixwrap" hidden><h2>Fixed ordering</h2><p class="mut">Volatile lines moved to the end. Review before shipping — meaning stays the same, order changes.</p>
+<textarea id="fixed" readonly></textarea>
+<p class="cta"><button class="btn primary" id="copyfix">Copy fixed prompt</button>
+<button class="btn" id="dlfix">Download .txt</button>
+<button class="btn" id="dlreport">Download Markdown report</button></p></div>
+</section>
+<script type="module">
+import { analyzePrompt, comparePrompts, reorderPrompt, buildReport, SAMPLE_A, SAMPLE_B, SAMPLE_CLEAN } from './src/core.js';
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=v=>'$'+v.toFixed(2);
+let lastReport='', lastFixed='';
+$('sample').onclick=()=>{$('a').value=SAMPLE_A;$('b').value=SAMPLE_B;scan();};
+$('clean').onclick=()=>{$('a').value=SAMPLE_CLEAN;$('b').value='';scan();};
+$('scan').onclick=scan;
+function scan(){
+  const a=$('a').value, b=$('b').value;
+  if(!a.trim()){$('out').innerHTML='<div class="card"><p class="warn">Paste a prompt first — or load the broken sample.</p></div>';return;}
+  const r=analyzePrompt(a,{requestsPerDay:+$('req').value||1000,inputPricePerM:+$('price').value||3,cacheReadRatio:+$('ratio').value});
+  const cmp=b.trim()?comparePrompts(a,b):null;
+  const {fixed,moved}=reorderPrompt(a);
+  lastFixed=fixed; lastReport=buildReport(r,cmp);
+  let h=`<div class="card glow"><p class="mut">Grade</p><div class="big">${r.grade} <span>${r.score}/100 · ~${r.totalTokens.toLocaleString()} tokens</span></div>
+  <div class="bar"><i style="width:${r.stablePct}%"></i></div>
+  <p><b>${r.stablePct}%</b> of this prompt can hit cache today (~${r.stableTokens.toLocaleString()} tokens). <b class="bad">~${r.uncachedTokens.toLocaleString()} tokens</b> pay full price on every request.</p>
+  <p>Input cost: <b>${money(r.costNowDay)}/day</b> now → <b class="good">${money(r.costFixedDay)}/day</b> fixed · <b class="good">saving ${money(r.savingDay)}/day · ${money(r.savingMonth)}/month</b></p>`;
+  for(const f of r.findings) h+=`<p class="${f.level==='bad'?'bad':f.level==='warn'?'warn':'mut'}">${esc(f.text)}</p>`;
+  h+='</div>';
+  if(r.volatile.length){h+='<div class="card"><h2>Volatile values</h2><table><tr><th>Line</th><th>Position</th><th>Type</th><th>Value</th></tr>';
+    for(const v of r.volatile) h+=`<tr><td>${v.line}</td><td>${v.positionPct}%</td><td>${esc(v.label)}</td><td><code>${esc(v.match)}</code></td></tr>`;
+    h+='</table></div>';}
+  if(cmp){h+=`<div class="card"><h2>Two-request diff</h2>${cmp.identical?'<p class="good">Identical prompts — full prefix can cache.</p>':
+    `<p>Shared prefix: <b>~${cmp.commonTokens.toLocaleString()} tokens (${cmp.sharedPct}%)</b>. First difference at line ${cmp.diffLine}, character ${cmp.atChar}. Everything after it — ~${cmp.wastedTokens.toLocaleString()} tokens — pays full price.</p>
+     <p class="mut">A: <code>${esc(cmp.contextA)}</code></p><p class="mut">B: <code>${esc(cmp.contextB)}</code></p>`}</div>`;}
+  $('out').innerHTML=h;
+  $('fixwrap').hidden=!moved;
+  if(moved) $('fixed').value=fixed;
+}
+function dl(name,text){const u=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const l=document.createElement('a');l.href=u;l.download=name;l.click();URL.revokeObjectURL(u);}
+$('copyfix').onclick=async()=>{await navigator.clipboard.writeText(lastFixed);$('copyfix').textContent='Copied ✓';};
+$('dlfix').onclick=()=>dl('prompt-fixed.txt',lastFixed);
+$('dlreport').onclick=()=>dl('prefixtax-report.md',lastReport);
+</script></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🧾</span>Prefix<span>Tax</span></a>
+<p class="mut">Free prompt-cache auditor by Xyvara Labs. Private — your prompt never leaves your browser. No API key, ever.</p>
+<div class="footbtns"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="checks.html">Checks</a><a href="fixes.html">Fix Guide</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/prefix-tax" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2027 Xyvara Labs · MIT License · Cache prices checked 1 Jan 2027, sources in the GitHub README</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>
